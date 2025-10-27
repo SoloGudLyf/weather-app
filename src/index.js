@@ -1,8 +1,10 @@
-const homeBtn = document.querySelector("#home");
-homeBtn.addEventListener("click", pageLoad);
+async function weatherData(location) {
+  let response = await fetch(
+    `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?key=RL9EA2Y2ENVPDBE74HBWVQFGF`,
+  );
 
-const menuBtn = document.querySelector("#menu");
-menuBtn.addEventListener("click", menuTab);
+  response = await response.json();
+  return response;
+}
 
-const contact = document.querySelector("#contact");
-contact.addEventListener("click", contactUs);
+console.log(weatherData("london"));
