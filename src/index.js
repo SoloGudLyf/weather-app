@@ -31,7 +31,6 @@ async function weatherData(location) {
   let response = await fetch(url);
   let data = await response.json();
   apiResponse = data;
-  console.log(data);
 }
 
 function displayData() {
