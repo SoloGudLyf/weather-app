@@ -19,6 +19,7 @@ searchBtn.addEventListener("click", async () => {
     errorDiv.innerHTML = `Error fetching data, please try again or change location`;
     displayArea.innerHTML = "";
     displayArea.appendChild(errorDiv);
+    document.querySelector(".convertBtn").innerHTML = "";
   }
   location.value = "";
   convertBtn.addEventListener("click", convertToSI);
@@ -103,4 +104,6 @@ function convertToSI() {
     windSpeed.innerHTML = `${windSpeedImp} mph`;
   }
   convert = convert ? false : true;
+  const btnText = convert ? "Convert to SI units" : "Convert to Imperial units";
+  convertBtn.innerHTML = btnText;
 }
