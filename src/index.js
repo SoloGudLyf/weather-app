@@ -1,3 +1,5 @@
+import "./styles.css";
+
 const location = document.querySelector("#location");
 const searchBtn = document.querySelector("#searchBtn");
 const displayArea = document.querySelector(".displayArea");
@@ -24,7 +26,7 @@ searchBtn.addEventListener("click", async () => {
 
 async function weatherData(location) {
   const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?key=RL9EA2Y2ENVPDBE74HBWVQFGF`;
-
+  displayArea.textContent = "Loading ...";
   let response = await fetch(url);
   let data = await response.json();
   apiResponse = data;
@@ -76,7 +78,7 @@ function displayData() {
 
   const btnText = convert ? "Convert to SI units" : "Convert to Imperial units";
   convertBtn.innerHTML = btnText;
-  displayArea.appendChild(convertBtn);
+  document.querySelector(".convertBtn").appendChild(convertBtn);
 }
 
 function convertToSI() {
