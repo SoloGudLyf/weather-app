@@ -3,6 +3,20 @@ const searchBtn = document.querySelector("#searchBtn");
 const displayArea = document.querySelector(".displayArea");
 let apiResponse;
 
+searchBtn.addEventListener("click", async () => {
+  try {
+    await weatherData(location.value);
+    if (apiResponse) {
+      displayData();
+    }
+  } catch (error) {
+    console.error(`Could not fetch data`, error);
+    const errorDiv = document.createElement("div");
+    errorDiv.innerHTML = `Error fetching data, please try again or change location`;
+    displayArea.appendChild(errorDiv);
+  }
+  location.value = "";
+});
 
 async function weatherData(location) {
   const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?key=RL9EA2Y2ENVPDBE74HBWVQFGF`;
